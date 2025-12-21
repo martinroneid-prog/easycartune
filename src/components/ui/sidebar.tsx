@@ -9,6 +9,7 @@ import {
   ChevronLeft,
   ChevronRight,
   Car,
+  Cpu,
 } from 'lucide-react';
 
 const navItems = [
@@ -16,6 +17,7 @@ const navItems = [
   { id: 'tuning' as const, label: 'Tuning', icon: Settings2 },
   { id: 'logging' as const, label: 'Logging', icon: LineChart },
   { id: 'profiles' as const, label: 'Profiler', icon: FolderOpen },
+  { id: 'edc16c35' as const, label: 'EDC16C35', icon: Cpu },
 ];
 
 export function Sidebar() {

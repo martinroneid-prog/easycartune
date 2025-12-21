@@ -23,7 +23,7 @@ interface AppState {
 
   // UI State
   sidebarOpen: boolean;
-  activeTab: 'dashboard' | 'tuning' | 'logging' | 'profiles';
+  activeTab: 'dashboard' | 'tuning' | 'logging' | 'profiles' | 'edc16c35';
 
   // OBD Actions
   setObdConnected: (connected: boolean) => void;
@@ -47,7 +47,7 @@ interface AppState {
 
   // UI Actions
   setSidebarOpen: (open: boolean) => void;
-  setActiveTab: (tab: 'dashboard' | 'tuning' | 'logging' | 'profiles') => void;
+  setActiveTab: (tab: 'dashboard' | 'tuning' | 'logging' | 'profiles' | 'edc16c35') => void;
 }
 
 export const useStore = create<AppState>((set) => ({

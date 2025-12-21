@@ -5,6 +5,7 @@ import { OBDDashboard } from '@/components/dashboard/obd-dashboard';
 import { TuningEditor } from '@/components/dashboard/tuning-editor';
 import { LoggingView } from '@/components/dashboard/logging-view';
 import { ProfilesView } from '@/components/dashboard/profiles-view';
+import { EDC16C35View } from '@/components/dashboard/edc16c35-view';
 import { useStore } from '@/lib/store';
 
 export default function Home() {
@@ -28,6 +29,7 @@ export default function Home() {
               {activeTab === 'tuning' && 'Tuning Editor'}
               {activeTab === 'logging' && 'Data Logging'}
               {activeTab === 'profiles' && 'Profiler'}
+              {activeTab === 'edc16c35' && 'EDC16C35 Binary Tool'}
             </h1>
           </div>
         </header>
@@ -38,6 +40,7 @@ export default function Home() {
           {activeTab === 'tuning' && <TuningEditor />}
           {activeTab === 'logging' && <LoggingView />}
           {activeTab === 'profiles' && <ProfilesView />}
+          {activeTab === 'edc16c35' && <EDC16C35View />}
         </div>
       </main>
     </div>

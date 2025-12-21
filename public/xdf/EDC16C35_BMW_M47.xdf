@@ -1,0 +1,594 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<XDFFORMAT version="1.60">
+  <XDFHEADER>
+    <flags>0x1</flags>
+    <deftitle>BMW EDC16C35 M47 Definition</deftitle>
+    <description>XDF Definition for Bosch EDC16C35 ECU - BMW M47 Diesel Engine (118d, 120d, 318d, 320d)</description>
+    <author>EasyCarTune</author>
+    <BASEOFFSET offset="0" subtract="0"/>
+    <DEFAULTS datasizeinbits="16" sigdigits="2" outputtype="1" signed="0" lsbfirst="1" float="0"/>
+    <REGION type="0xFFFFFFFF" startaddress="0x0" size="0x200000" regioncolor="0x0" regionflags="0x0" name="Binary File" desc=""/>
+
+    <CATEGORY index="0x0" name="Torque Limiters"/>
+    <CATEGORY index="0x1" name="Driver Wish"/>
+    <CATEGORY index="0x2" name="Boost Control"/>
+    <CATEGORY index="0x3" name="Smoke Limiters"/>
+    <CATEGORY index="0x4" name="Injection"/>
+    <CATEGORY index="0x5" name="Lambda"/>
+    <CATEGORY index="0x6" name="DPF/EGR"/>
+    <CATEGORY index="0x7" name="Rail Pressure"/>
+    <CATEGORY index="0x8" name="Speed Limiter"/>
+  </XDFHEADER>
+
+  <!-- ==================== TORQUE LIMITERS ==================== -->
+
+  <XDFTABLE uniqueid="0x1001" flags="0x0">
+    <title>Torque Limiter 1</title>
+    <description>Maximum torque limit map - Primary</description>
+    <CATEGORYMEM index="0" category="0"/>
+    <XDFAXIS id="x" uniqueid="0x0">
+      <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0xD3D84" mmedelementsizebits="16" mmedcolcount="6" mmedmajorstridebits="0" mmedminorstridebits="0"/>
+      <indexcount>6</indexcount>
+      <datatype>0</datatype>
+      <unittype>0</unittype>
+      <DATEFUNCLINK index="0"/>
+      <decimalpl>0</decimalpl>
+      <min>0</min>
+      <max>8000</max>
+      <outputtype>1</outputtype>
+      <MATH equation="X*1">
+        <VAR id="X"/>
+      </MATH>
+      <units>rpm</units>
+    </XDFAXIS>
+    <XDFAXIS id="y" uniqueid="0x0">
+      <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0xD3D90" mmedelementsizebits="16" mmedrowcount="4" mmedmajorstridebits="0" mmedminorstridebits="0"/>
+      <indexcount>4</indexcount>
+      <datatype>0</datatype>
+      <unittype>0</unittype>
+      <DATEFUNCLINK index="0"/>
+      <decimalpl>0</decimalpl>
+      <min>0</min>
+      <max>200</max>
+      <outputtype>1</outputtype>
+      <MATH equation="X*1">
+        <VAR id="X"/>
+      </MATH>
+      <units>%</units>
+    </XDFAXIS>
+    <XDFAXIS id="z">
+      <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0xD3D98" mmedelementsizebits="16" mmedrowcount="4" mmedcolcount="6"/>
+      <decimalpl>1</decimalpl>
+      <min>0</min>
+      <max>500</max>
+      <outputtype>1</outputtype>
+      <MATH equation="X*0.1">
+        <VAR id="X"/>
+      </MATH>
+      <units>Nm</units>
+    </XDFAXIS>
+  </XDFTABLE>
+
+  <XDFTABLE uniqueid="0x1002" flags="0x0">
+    <title>Torque Limiter 2</title>
+    <description>Maximum torque limit map - Secondary</description>
+    <CATEGORYMEM index="0" category="0"/>
+    <XDFAXIS id="x" uniqueid="0x0">
+      <indexcount>6</indexcount>
+      <units>rpm</units>
+    </XDFAXIS>
+    <XDFAXIS id="y" uniqueid="0x0">
+      <indexcount>4</indexcount>
+      <units>%</units>
+    </XDFAXIS>
+    <XDFAXIS id="z">
+      <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0xD3DDA" mmedelementsizebits="16" mmedrowcount="4" mmedcolcount="6"/>
+      <decimalpl>1</decimalpl>
+      <min>0</min>
+      <max>500</max>
+      <outputtype>1</outputtype>
+      <MATH equation="X*0.1">
+        <VAR id="X"/>
+      </MATH>
+      <units>Nm</units>
+    </XDFAXIS>
+  </XDFTABLE>
+
+  <XDFTABLE uniqueid="0x1003" flags="0x0">
+    <title>Torque Limiter 3</title>
+    <description>Torque limit - Tertiary</description>
+    <CATEGORYMEM index="0" category="0"/>
+    <XDFAXIS id="x" uniqueid="0x0">
+      <indexcount>6</indexcount>
+      <units>rpm</units>
+    </XDFAXIS>
+    <XDFAXIS id="y" uniqueid="0x0">
+      <indexcount>4</indexcount>
+      <units>%</units>
+    </XDFAXIS>
+    <XDFAXIS id="z">
+      <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0xD3E2C" mmedelementsizebits="16" mmedrowcount="4" mmedcolcount="6"/>
+      <decimalpl>1</decimalpl>
+      <min>0</min>
+      <max>500</max>
+      <outputtype>1</outputtype>
+      <MATH equation="X*0.1">
+        <VAR id="X"/>
+      </MATH>
+      <units>Nm</units>
+    </XDFAXIS>
+  </XDFTABLE>
+
+  <XDFTABLE uniqueid="0x1004" flags="0x0">
+    <title>Torque Limiter 4</title>
+    <description>Torque limit - Quaternary</description>
+    <CATEGORYMEM index="0" category="0"/>
+    <XDFAXIS id="x" uniqueid="0x0">
+      <indexcount>6</indexcount>
+      <units>rpm</units>
+    </XDFAXIS>
+    <XDFAXIS id="y" uniqueid="0x0">
+      <indexcount>4</indexcount>
+      <units>%</units>
+    </XDFAXIS>
+    <XDFAXIS id="z">
+      <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0xD3EB0" mmedelementsizebits="16" mmedrowcount="4" mmedcolcount="6"/>
+      <decimalpl>1</decimalpl>
+      <min>0</min>
+      <max>500</max>
+      <outputtype>1</outputtype>
+      <MATH equation="X*0.1">
+        <VAR id="X"/>
+      </MATH>
+      <units>Nm</units>
+    </XDFAXIS>
+  </XDFTABLE>
+
+  <!-- ==================== DRIVER WISH ==================== -->
+
+  <XDFTABLE uniqueid="0x2001" flags="0x0">
+    <title>Driver Wish Map 1</title>
+    <description>Pedal position to requested injection quantity - Primary</description>
+    <CATEGORYMEM index="0" category="1"/>
+    <XDFAXIS id="x" uniqueid="0x0">
+      <indexcount>16</indexcount>
+      <units>%</units>
+      <MATH equation="X*0.1">
+        <VAR id="X"/>
+      </MATH>
+    </XDFAXIS>
+    <XDFAXIS id="y" uniqueid="0x0">
+      <indexcount>8</indexcount>
+      <units>rpm</units>
+    </XDFAXIS>
+    <XDFAXIS id="z">
+      <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0xC3EF0" mmedelementsizebits="16" mmedrowcount="8" mmedcolcount="16"/>
+      <decimalpl>2</decimalpl>
+      <min>0</min>
+      <max>100</max>
+      <outputtype>1</outputtype>
+      <MATH equation="X*0.01">
+        <VAR id="X"/>
+      </MATH>
+      <units>mg/str</units>
+    </XDFAXIS>
+  </XDFTABLE>
+
+  <XDFTABLE uniqueid="0x2002" flags="0x0">
+    <title>Driver Wish Map 2</title>
+    <description>Pedal position to requested injection quantity - Secondary</description>
+    <CATEGORYMEM index="0" category="1"/>
+    <XDFAXIS id="x" uniqueid="0x0">
+      <indexcount>16</indexcount>
+      <units>%</units>
+    </XDFAXIS>
+    <XDFAXIS id="y" uniqueid="0x0">
+      <indexcount>8</indexcount>
+      <units>rpm</units>
+    </XDFAXIS>
+    <XDFAXIS id="z">
+      <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0xC4068" mmedelementsizebits="16" mmedrowcount="8" mmedcolcount="16"/>
+      <decimalpl>2</decimalpl>
+      <min>0</min>
+      <max>100</max>
+      <outputtype>1</outputtype>
+      <MATH equation="X*0.01">
+        <VAR id="X"/>
+      </MATH>
+      <units>mg/str</units>
+    </XDFAXIS>
+  </XDFTABLE>
+
+  <!-- ==================== BOOST CONTROL ==================== -->
+
+  <XDFTABLE uniqueid="0x3001" flags="0x0">
+    <title>Boost Pressure Target</title>
+    <description>Target boost pressure map</description>
+    <CATEGORYMEM index="0" category="2"/>
+    <XDFAXIS id="x" uniqueid="0x0">
+      <indexcount>11</indexcount>
+      <units>rpm</units>
+    </XDFAXIS>
+    <XDFAXIS id="y" uniqueid="0x0">
+      <indexcount>10</indexcount>
+      <units>mg/str</units>
+    </XDFAXIS>
+    <XDFAXIS id="z">
+      <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0xEE056" mmedelementsizebits="16" mmedrowcount="10" mmedcolcount="11"/>
+      <decimalpl>0</decimalpl>
+      <min>0</min>
+      <max>3000</max>
+      <outputtype>1</outputtype>
+      <MATH equation="X*1">
+        <VAR id="X"/>
+      </MATH>
+      <units>mbar</units>
+    </XDFAXIS>
+  </XDFTABLE>
+
+  <XDFTABLE uniqueid="0x3002" flags="0x0">
+    <title>Boost Pressure Map 2</title>
+    <description>Boost pressure control map</description>
+    <CATEGORYMEM index="0" category="2"/>
+    <XDFAXIS id="x" uniqueid="0x0">
+      <indexcount>11</indexcount>
+      <units>rpm</units>
+    </XDFAXIS>
+    <XDFAXIS id="y" uniqueid="0x0">
+      <indexcount>10</indexcount>
+      <units>mg/str</units>
+    </XDFAXIS>
+    <XDFAXIS id="z">
+      <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0xEE29A" mmedelementsizebits="16" mmedrowcount="10" mmedcolcount="11"/>
+      <decimalpl>0</decimalpl>
+      <min>0</min>
+      <max>3000</max>
+      <outputtype>1</outputtype>
+      <MATH equation="X*1">
+        <VAR id="X"/>
+      </MATH>
+      <units>mbar</units>
+    </XDFAXIS>
+  </XDFTABLE>
+
+  <XDFTABLE uniqueid="0x3003" flags="0x0">
+    <title>Boost Pressure Map 3</title>
+    <description>Boost pressure control map</description>
+    <CATEGORYMEM index="0" category="2"/>
+    <XDFAXIS id="x" uniqueid="0x0">
+      <indexcount>11</indexcount>
+      <units>rpm</units>
+    </XDFAXIS>
+    <XDFAXIS id="y" uniqueid="0x0">
+      <indexcount>10</indexcount>
+      <units>mg/str</units>
+    </XDFAXIS>
+    <XDFAXIS id="z">
+      <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0xEE4DE" mmedelementsizebits="16" mmedrowcount="10" mmedcolcount="11"/>
+      <decimalpl>0</decimalpl>
+      <min>0</min>
+      <max>3000</max>
+      <outputtype>1</outputtype>
+      <MATH equation="X*1">
+        <VAR id="X"/>
+      </MATH>
+      <units>mbar</units>
+    </XDFAXIS>
+  </XDFTABLE>
+
+  <XDFTABLE uniqueid="0x3004" flags="0x0">
+    <title>N75 VNT Control</title>
+    <description>N75 solenoid duty cycle for VNT control</description>
+    <CATEGORYMEM index="0" category="2"/>
+    <XDFAXIS id="x" uniqueid="0x0">
+      <indexcount>10</indexcount>
+      <units>rpm</units>
+    </XDFAXIS>
+    <XDFAXIS id="y" uniqueid="0x0">
+      <indexcount>10</indexcount>
+      <units>mbar</units>
+    </XDFAXIS>
+    <XDFAXIS id="z">
+      <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0xEF2A6" mmedelementsizebits="16" mmedrowcount="10" mmedcolcount="10"/>
+      <decimalpl>1</decimalpl>
+      <min>0</min>
+      <max>100</max>
+      <outputtype>1</outputtype>
+      <MATH equation="X*0.1">
+        <VAR id="X"/>
+      </MATH>
+      <units>%</units>
+    </XDFAXIS>
+  </XDFTABLE>
+
+  <XDFCONSTANT uniqueid="0x3010">
+    <title>Boost Pressure Limit</title>
+    <description>Maximum allowed boost pressure</description>
+    <CATEGORYMEM index="0" category="2"/>
+    <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0xEFE10" mmedelementsizebits="16"/>
+    <decimalpl>0</decimalpl>
+    <min>0</min>
+    <max>3500</max>
+    <outputtype>1</outputtype>
+    <MATH equation="X*1">
+      <VAR id="X"/>
+    </MATH>
+    <units>mbar</units>
+  </XDFCONSTANT>
+
+  <!-- ==================== SMOKE LIMITERS ==================== -->
+
+  <XDFTABLE uniqueid="0x4001" flags="0x0">
+    <title>Smoke Limiter (Boost Based)</title>
+    <description>Maximum IQ based on boost pressure - smoke limitation</description>
+    <CATEGORYMEM index="0" category="3"/>
+    <XDFAXIS id="x" uniqueid="0x0">
+      <indexcount>16</indexcount>
+      <units>mbar</units>
+    </XDFAXIS>
+    <XDFAXIS id="y" uniqueid="0x0">
+      <indexcount>12</indexcount>
+      <units>rpm</units>
+    </XDFAXIS>
+    <XDFAXIS id="z">
+      <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0xD4A0E" mmedelementsizebits="16" mmedrowcount="12" mmedcolcount="16"/>
+      <decimalpl>2</decimalpl>
+      <min>0</min>
+      <max>100</max>
+      <outputtype>1</outputtype>
+      <MATH equation="X*0.01">
+        <VAR id="X"/>
+      </MATH>
+      <units>mg/str</units>
+    </XDFAXIS>
+  </XDFTABLE>
+
+  <!-- ==================== INJECTION ==================== -->
+
+  <XDFTABLE uniqueid="0x5001" flags="0x0">
+    <title>Injector Duration</title>
+    <description>Injection duration based on RPM and quantity</description>
+    <CATEGORYMEM index="0" category="4"/>
+    <XDFAXIS id="x" uniqueid="0x0">
+      <indexcount>19</indexcount>
+      <units>rpm</units>
+    </XDFAXIS>
+    <XDFAXIS id="y" uniqueid="0x0">
+      <indexcount>15</indexcount>
+      <units>mg/str</units>
+    </XDFAXIS>
+    <XDFAXIS id="z">
+      <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0xE9D62" mmedelementsizebits="16" mmedrowcount="15" mmedcolcount="19"/>
+      <decimalpl>2</decimalpl>
+      <min>0</min>
+      <max>100</max>
+      <outputtype>1</outputtype>
+      <MATH equation="X*0.01">
+        <VAR id="X"/>
+      </MATH>
+      <units>deg</units>
+    </XDFAXIS>
+  </XDFTABLE>
+
+  <XDFCONSTANT uniqueid="0x5010">
+    <title>IQ Limiter</title>
+    <description>Maximum injection quantity limit</description>
+    <CATEGORYMEM index="0" category="4"/>
+    <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0xE9934" mmedelementsizebits="16"/>
+    <decimalpl>2</decimalpl>
+    <min>0</min>
+    <max>100</max>
+    <outputtype>1</outputtype>
+    <MATH equation="X*0.01">
+      <VAR id="X"/>
+    </MATH>
+    <units>mg/str</units>
+  </XDFCONSTANT>
+
+  <!-- ==================== LAMBDA ==================== -->
+
+  <XDFTABLE uniqueid="0x6001" flags="0x0">
+    <title>Lambda Map 1</title>
+    <description>Target lambda/AFR map</description>
+    <CATEGORYMEM index="0" category="5"/>
+    <XDFAXIS id="x" uniqueid="0x0">
+      <indexcount>12</indexcount>
+      <units>rpm</units>
+    </XDFAXIS>
+    <XDFAXIS id="y" uniqueid="0x0">
+      <indexcount>12</indexcount>
+      <units>mg/str</units>
+    </XDFAXIS>
+    <XDFAXIS id="z">
+      <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0xD4E1C" mmedelementsizebits="16" mmedrowcount="12" mmedcolcount="12"/>
+      <decimalpl>3</decimalpl>
+      <min>0</min>
+      <max>5</max>
+      <outputtype>1</outputtype>
+      <MATH equation="X*0.001">
+        <VAR id="X"/>
+      </MATH>
+      <units>lambda</units>
+    </XDFAXIS>
+  </XDFTABLE>
+
+  <XDFTABLE uniqueid="0x6002" flags="0x0">
+    <title>Lambda Map 2</title>
+    <description>Lambda control map secondary</description>
+    <CATEGORYMEM index="0" category="5"/>
+    <XDFAXIS id="x" uniqueid="0x0">
+      <indexcount>12</indexcount>
+      <units>rpm</units>
+    </XDFAXIS>
+    <XDFAXIS id="y" uniqueid="0x0">
+      <indexcount>12</indexcount>
+      <units>mg/str</units>
+    </XDFAXIS>
+    <XDFAXIS id="z">
+      <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0xD5060" mmedelementsizebits="16" mmedrowcount="12" mmedcolcount="12"/>
+      <decimalpl>3</decimalpl>
+      <min>0</min>
+      <max>5</max>
+      <outputtype>1</outputtype>
+      <MATH equation="X*0.001">
+        <VAR id="X"/>
+      </MATH>
+      <units>lambda</units>
+    </XDFAXIS>
+  </XDFTABLE>
+
+  <!-- ==================== DPF / EGR ==================== -->
+
+  <XDFFLAG uniqueid="0x7001">
+    <title>DPF Switch 1</title>
+    <description>DPF regeneration enable/disable</description>
+    <CATEGORYMEM index="0" category="6"/>
+    <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0xD17EC" mmedelementsizebits="8"/>
+  </XDFFLAG>
+
+  <XDFFLAG uniqueid="0x7002">
+    <title>DPF Switch 2</title>
+    <description>DPF control switch</description>
+    <CATEGORYMEM index="0" category="6"/>
+    <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0xF330A" mmedelementsizebits="8"/>
+  </XDFFLAG>
+
+  <XDFFLAG uniqueid="0x7003">
+    <title>DPF Switch 3</title>
+    <description>DPF control switch</description>
+    <CATEGORYMEM index="0" category="6"/>
+    <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0xF330C" mmedelementsizebits="8"/>
+  </XDFFLAG>
+
+  <XDFFLAG uniqueid="0x7004">
+    <title>DPF Switch 4</title>
+    <description>DPF control switch</description>
+    <CATEGORYMEM index="0" category="6"/>
+    <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0xF330E" mmedelementsizebits="8"/>
+  </XDFFLAG>
+
+  <XDFTABLE uniqueid="0x7010" flags="0x0">
+    <title>EGR Map 1</title>
+    <description>EGR valve position map</description>
+    <CATEGORYMEM index="0" category="6"/>
+    <XDFAXIS id="x" uniqueid="0x0">
+      <indexcount>8</indexcount>
+      <units>rpm</units>
+    </XDFAXIS>
+    <XDFAXIS id="y" uniqueid="0x0">
+      <indexcount>12</indexcount>
+      <units>mg/str</units>
+    </XDFAXIS>
+    <XDFAXIS id="z">
+      <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0xCA902" mmedelementsizebits="16" mmedrowcount="12" mmedcolcount="8"/>
+      <decimalpl>1</decimalpl>
+      <min>0</min>
+      <max>100</max>
+      <outputtype>1</outputtype>
+      <MATH equation="X*0.1">
+        <VAR id="X"/>
+      </MATH>
+      <units>%</units>
+    </XDFAXIS>
+  </XDFTABLE>
+
+  <XDFTABLE uniqueid="0x7011" flags="0x0">
+    <title>EGR Map 2</title>
+    <description>EGR valve position map secondary</description>
+    <CATEGORYMEM index="0" category="6"/>
+    <XDFAXIS id="x" uniqueid="0x0">
+      <indexcount>6</indexcount>
+      <units>rpm</units>
+    </XDFAXIS>
+    <XDFAXIS id="y" uniqueid="0x0">
+      <indexcount>9</indexcount>
+      <units>mg/str</units>
+    </XDFAXIS>
+    <XDFAXIS id="z">
+      <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0xCAA2C" mmedelementsizebits="16" mmedrowcount="9" mmedcolcount="6"/>
+      <decimalpl>1</decimalpl>
+      <min>0</min>
+      <max>100</max>
+      <outputtype>1</outputtype>
+      <MATH equation="X*0.1">
+        <VAR id="X"/>
+      </MATH>
+      <units>%</units>
+    </XDFAXIS>
+  </XDFTABLE>
+
+  <!-- ==================== RAIL PRESSURE ==================== -->
+
+  <XDFTABLE uniqueid="0x8001" flags="0x0">
+    <title>Rail Pressure Target</title>
+    <description>Target rail pressure map</description>
+    <CATEGORYMEM index="0" category="7"/>
+    <XDFAXIS id="x" uniqueid="0x0">
+      <indexcount>10</indexcount>
+      <units>rpm</units>
+    </XDFAXIS>
+    <XDFAXIS id="y" uniqueid="0x0">
+      <indexcount>10</indexcount>
+      <units>mg/str</units>
+    </XDFAXIS>
+    <XDFAXIS id="z">
+      <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0xF6182" mmedelementsizebits="16" mmedrowcount="10" mmedcolcount="10"/>
+      <decimalpl>0</decimalpl>
+      <min>0</min>
+      <max>2000</max>
+      <outputtype>1</outputtype>
+      <MATH equation="X*1">
+        <VAR id="X"/>
+      </MATH>
+      <units>bar</units>
+    </XDFAXIS>
+  </XDFTABLE>
+
+  <XDFCONSTANT uniqueid="0x8010">
+    <title>Rail Pressure Limiter 1</title>
+    <description>Maximum rail pressure limit</description>
+    <CATEGORYMEM index="0" category="7"/>
+    <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0xF7BA8" mmedelementsizebits="16"/>
+    <decimalpl>0</decimalpl>
+    <min>0</min>
+    <max>2000</max>
+    <outputtype>1</outputtype>
+    <MATH equation="X*1">
+      <VAR id="X"/>
+    </MATH>
+    <units>bar</units>
+  </XDFCONSTANT>
+
+  <XDFCONSTANT uniqueid="0x8011">
+    <title>Rail Pressure Limiter 2</title>
+    <description>Maximum rail pressure limit secondary</description>
+    <CATEGORYMEM index="0" category="7"/>
+    <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0xF7CB2" mmedelementsizebits="16"/>
+    <decimalpl>0</decimalpl>
+    <min>0</min>
+    <max>2000</max>
+    <outputtype>1</outputtype>
+    <MATH equation="X*1">
+      <VAR id="X"/>
+    </MATH>
+    <units>bar</units>
+  </XDFCONSTANT>
+
+  <!-- ==================== SPEED LIMITER ==================== -->
+
+  <XDFCONSTANT uniqueid="0x9001">
+    <title>Speed Limiter (SVBL)</title>
+    <description>Vehicle speed limiter</description>
+    <CATEGORYMEM index="0" category="8"/>
+    <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0xEFE16" mmedelementsizebits="16"/>
+    <decimalpl>0</decimalpl>
+    <min>0</min>
+    <max>300</max>
+    <outputtype>1</outputtype>
+    <MATH equation="X*1">
+      <VAR id="X"/>
+    </MATH>
+    <units>km/h</units>
+  </XDFCONSTANT>
+
+</XDFFORMAT>
